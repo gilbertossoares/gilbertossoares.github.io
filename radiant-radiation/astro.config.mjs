@@ -11,7 +11,6 @@ import rehypeHeadingAnchors from './src/rehype-heading-anchors.mjs';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://gilbertossoares.github.io',
-	base: '/gilbertossoares',
 	integrations: [mdx(), sitemap()],
 	markdown: {
 		processor: unified({ rehypePlugins: [rehypeHeadingAnchors] }),
