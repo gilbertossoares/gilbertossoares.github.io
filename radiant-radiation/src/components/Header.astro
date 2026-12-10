@@ -1,85 +1,203 @@
 ---
 import { BASE, SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
+
+interface Props {
+	lang?: 'en' | 'pt-BR';
+	alternateHref?: string;
+}
+
+const { lang = 'en', alternateHref = lang === 'pt-BR' ? `${BASE}/` : `${BASE}/pt/` } = Astro.props;
+const isPt = lang === 'pt-BR';
+const root = isPt ? `${BASE}/pt/` : `${BASE}/`;
+const links = isPt
+	? [
+			{ href: `${BASE}/blog/pt/`, label: 'Artigos' },
+			{ href: `${BASE}/projects/pt/`, label: 'Projetos' },
+			{ href: `${BASE}/about/pt/`, label: 'Sobre' },
+		]
+	: [
+			{ href: `${BASE}/blog/`, label: 'Articles' },
+			{ href: `${BASE}/projects/`, label: 'Projects' },
+			{ href: `${BASE}/about/`, label: 'About' },
+		];
 ---
 
+<a class="skip-link" href="#main-content">{isPt ? 'Pular para o conteúdo' : 'Skip to content'}</a>
 <header>
-	<nav>
-		<span class="site-title"><a href={`${BASE}/`}>{SITE_TITLE}</a></span>
+	<nav aria-label={isPt ? 'Navegação principal' : 'Main navigation'}>
+		<a class="brand" href={root} aria-label={`${SITE_TITLE} — ${isPt ? 'início' : 'home'}`}>
+			<span class="monogram" aria-hidden="true">GS</span>
+			<span class="brand-copy">{SITE_TITLE}<small>Cloud + AI Architecture</small></span>
+		</a>
 
 		<div class="internal-links">
-			<HeaderLink href={`${BASE}/`}>Home</HeaderLink>
-			<HeaderLink href={`${BASE}/blog`}>Articles</HeaderLink>
-			<HeaderLink href={`${BASE}/projects`}>Projects</HeaderLink>
-			<HeaderLink href={`${BASE}/about`}>About</HeaderLink>
+			{links.map((link) => <HeaderLink href={link.href}>{link.label}</HeaderLink>)}
 		</div>
 
-		<div class="social-links">
-			<a href="https://github.com/gilbertossoares" target="_blank" rel="noopener noreferrer">GitHub</a>
-			<a href="https://www.linkedin.com/in/gilbertossoares" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+		<div class="external-links">
+			<a class="language" href={alternateHref} lang={isPt ? 'en' : 'pt-BR'} aria-label={isPt ? 'Read this page in English' : 'Ler esta página em português'}>
+				{isPt ? 'EN' : 'PT'}
+			</a>
+			<a class="github" href="https://github.com/gilbertossoares" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
 		</div>
 	</nav>
 </header>
 
 <style>
 	header {
-		margin: 0;
-		padding: 0 1em;
-		background: white;
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
-	}
-
-	.site-title {
-		margin: 0;
-		font-size: 1em;
-	}
-
-	.site-title a,
-	.site-title a.active {
-		text-decoration: none;
+		position: relative;
+		z-index: 20;
+		padding: 0 1.5rem;
+		border-bottom: 1px solid rgba(255, 255, 255, 12%);
+		background: var(--ink);
+		color: #fff;
 	}
 
 	nav {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		gap: 2rem;
+		width: var(--page-width);
+		max-width: 100%;
+		min-height: 86px;
+		margin: auto;
 	}
 
-	nav a {
-		padding: 1em 0.5em;
-		color: rgb(var(--black));
-		border-bottom: 4px solid transparent;
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75rem;
+		color: #fff;
+		font-size: 0.95rem;
+		font-weight: 700;
+		line-height: 1.2;
 		text-decoration: none;
 	}
 
-	nav a.active {
-		text-decoration: none;
-		border-bottom-color: var(--accent);
+	.monogram {
+		display: grid;
+		place-items: center;
+		width: 42px;
+		height: 42px;
+		border: 1px solid var(--cyan);
+		border-radius: 0.25rem;
+		color: var(--lime);
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		letter-spacing: -0.06em;
+	}
+
+	.brand-copy small {
+		display: block;
+		margin-top: 0.25rem;
+		color: rgba(255, 255, 255, 48%);
+		font-family: var(--font-mono);
+		font-size: 0.56rem;
+		font-weight: 400;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
 	}
 
 	.internal-links,
-	.social-links {
+	.external-links {
 		display: flex;
 		align-items: center;
+	}
+
+	.internal-links {
+		gap: 1.8rem;
+		margin-left: auto;
+	}
+
+	.internal-links :global(a) {
+		position: relative;
+		padding: 0.6rem 0;
+		color: rgba(255, 255, 255, 68%);
+		font-size: 0.85rem;
+		font-weight: 400;
+		text-decoration: none;
+	}
+
+	.internal-links :global(a::after) {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		height: 2px;
+		background: var(--lime);
+		content: "";
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 180ms ease;
+	}
+
+	.internal-links :global(a:hover),
+	.internal-links :global(a.active) {
+		color: #fff;
+	}
+
+	.internal-links :global(a:hover::after),
+	.internal-links :global(a.active::after) {
+		transform: scaleX(1);
+	}
+
+	.external-links {
+		gap: 0.7rem;
+	}
+
+	.language,
+	.github {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 38px;
+		border-radius: 0.25rem;
+		color: #fff;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-decoration: none;
+	}
+
+	.language {
+		width: 40px;
+		border: 1px solid rgba(255, 255, 255, 24%);
+	}
+
+	.language:hover {
+		border-color: var(--cyan);
+		color: var(--cyan);
+	}
+
+	.github {
 		gap: 0.5rem;
+		padding: 0 0.9rem;
+		background: var(--lime);
+		color: var(--ink);
+		font-family: var(--font-atkinson), sans-serif;
+		font-size: 0.78rem;
+		font-weight: 700;
 	}
 
-	.social-links a {
-		font-size: 0.95rem;
+	.github:hover {
+		background: var(--cyan);
+		color: var(--ink);
 	}
 
-	@media (max-width: 720px) {
-		.social-links {
-			display: none;
-		}
+	@media (max-width: 850px) {
+		header { padding: 0 1rem; }
+		nav { flex-wrap: wrap; gap: 0; padding: 0.85rem 0; }
+		.brand { margin-right: auto; }
+		.external-links { margin-left: 1rem; }
+		.internal-links { order: 3; justify-content: center; width: 100%; margin: 0.6rem 0 0; }
+	}
 
-		nav {
-			flex-wrap: wrap;
-		}
-
-		.internal-links {
-			width: 100%;
-			justify-content: center;
-		}
+	@media (max-width: 480px) {
+		.brand-copy { font-size: 0.82rem; }
+		.brand-copy small { display: none; }
+		.monogram { width: 36px; height: 36px; }
+		.github { display: none; }
+		.internal-links { gap: 1.35rem; }
 	}
 </style>

@@ -1,0 +1,281 @@
+---
+import BaseHead from './BaseHead.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import { BASE } from '../consts';
+
+interface Props {
+	lang: 'en' | 'pt-BR';
+}
+
+const { lang } = Astro.props;
+const isPt = lang === 'pt-BR';
+const copy = {
+	en: {
+		title: 'About',
+		description: 'About Gilberto Santos: Cloud Solution Architecture, applied AI, data and technical knowledge sharing.',
+		eyebrow: 'About / Gilberto Santos',
+		headline: 'Connecting business, cloud & AI.',
+		lead: 'Cloud Solution Architect, AI enthusiast and builder of technical projects.',
+		profileLabels: ['Architecture', 'Applied AI', 'Learning in public'],
+		introKicker: 'What drives my work',
+		introTitle: 'Good architecture starts before the technology.',
+		introText: 'My work is centered on designing practical solutions that connect business challenges with modern AI and cloud technologies. The goal is not to add complexity — it is to make the right choices explicit.',
+		practices: [
+			['01', 'Translate between worlds', 'Connect business needs, data, software and cloud into solutions people can understand and use.'],
+			['02', 'Design for reality', 'Consider security, quality, cost and operation alongside models and features.'],
+			['03', 'Learn in public', 'Turn experiments and lessons into articles, workshops and reusable technical artifacts.'],
+		],
+		areasKicker: 'Technical landscape',
+		areasTitle: 'Areas I explore.',
+		areas: [
+			['Cloud Solution Architecture', 'Azure, distributed solutions and technical decision-making.'],
+			['Artificial Intelligence & LLMs', 'Generative AI, model selection and intelligent applications.'],
+			['Data & Machine Learning', 'Data engineering, analytics and ML-enabled systems.'],
+			['RAG & AI Agents', 'Context engineering, retrieval, tools and agent workflows.'],
+			['Software Engineering', 'Web applications, prototypes and practical experiments.'],
+			['Emerging Technology', 'Quantum computing and continuous applied learning.'],
+		],
+		sharingKicker: 'Beyond the day job',
+		sharingTitle: 'Knowledge becomes more useful when it is shared.',
+		sharingText: 'This site brings together technical articles, public projects, research notes and ideas from graduate studies and conference talks. It is my space for deeper discussion than social media allows.',
+		projectsLink: 'Explore my projects',
+		articlesLink: 'Read the articles',
+	},
+	'pt-BR': {
+		title: 'Sobre',
+		description: 'Sobre Gilberto Santos: Arquitetura de Soluções Cloud, IA aplicada, dados e compartilhamento de conhecimento técnico.',
+		eyebrow: 'Sobre / Gilberto Santos',
+		headline: 'Conectando negócio, cloud & IA.',
+		lead: 'Arquiteto de Soluções Cloud, entusiasta de IA e criador de projetos técnicos.',
+		profileLabels: ['Arquitetura', 'IA aplicada', 'Aprendizado em público'],
+		introKicker: 'O que orienta meu trabalho',
+		introTitle: 'Boa arquitetura começa antes da tecnologia.',
+		introText: 'Meu trabalho é centrado no design de soluções práticas que conectam desafios de negócio às tecnologias modernas de IA e cloud. O objetivo não é adicionar complexidade — é tornar explícitas as escolhas certas.',
+		practices: [
+			['01', 'Traduzir entre mundos', 'Conectar necessidades de negócio, dados, software e cloud em soluções que as pessoas possam entender e usar.'],
+			['02', 'Desenhar para a realidade', 'Considerar segurança, qualidade, custo e operação junto com modelos e funcionalidades.'],
+			['03', 'Aprender em público', 'Transformar experimentos e aprendizados em artigos, workshops e artefatos técnicos reutilizáveis.'],
+		],
+		areasKicker: 'Ecossistema técnico',
+		areasTitle: 'Áreas que exploro.',
+		areas: [
+			['Arquitetura de Soluções Cloud', 'Azure, soluções distribuídas e decisões técnicas.'],
+			['Inteligência Artificial & LLMs', 'IA generativa, escolha de modelos e aplicações inteligentes.'],
+			['Dados & Machine Learning', 'Engenharia de dados, analytics e sistemas com ML.'],
+			['RAG & Agentes de IA', 'Engenharia de contexto, recuperação, ferramentas e fluxos agênticos.'],
+			['Engenharia de Software', 'Aplicações web, protótipos e experimentos práticos.'],
+			['Tecnologias Emergentes', 'Computação quântica e aprendizado contínuo aplicado.'],
+		],
+		sharingKicker: 'Além do trabalho diário',
+		sharingTitle: 'Conhecimento fica mais útil quando é compartilhado.',
+		sharingText: 'Este site reúne artigos técnicos, projetos públicos, notas de pesquisa e ideias da pós-graduação e de palestras. É meu espaço para discussões mais profundas do que as redes sociais permitem.',
+		projectsLink: 'Explorar meus projetos',
+		articlesLink: 'Ler os artigos',
+	},
+}[lang];
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<BaseHead
+			title={copy.title}
+			description={copy.description}
+			lang={lang}
+			translations={[
+				{ hreflang: 'en', href: `${BASE}/about/` },
+				{ hreflang: 'pt-BR', href: `${BASE}/about/pt/` },
+			]}
+		/>
+	</head>
+
+	<body>
+		<Header lang={lang} alternateHref={isPt ? `${BASE}/about/` : `${BASE}/about/pt/`} />
+
+		<main id="main-content">
+			<section class="about-hero">
+				<div class="about-hero-inner">
+					<div>
+						<p class="eyebrow">{copy.eyebrow}</p>
+						<h1>{copy.headline}</h1>
+						<p class="lead">{copy.lead}</p>
+					</div>
+					<div class="profile-mark" aria-hidden="true">
+						<span>GILBERTO / SANTOS</span>
+						<strong>GS</strong>
+						<div>{copy.profileLabels.map((label) => <small>{label}</small>)}</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="intro-section">
+				<div class="intro-heading">
+					<p class="eyebrow">{copy.introKicker}</p>
+					<h2>{copy.introTitle}</h2>
+				</div>
+				<div class="intro-content">
+					<p class="intro-lead">{copy.introText}</p>
+					<div class="practices">
+						{copy.practices.map(([number, title, description]) => (
+							<article>
+								<span>{number}</span>
+								<div><h3>{title}</h3><p>{description}</p></div>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="areas-section">
+				<div class="areas-inner">
+					<div class="areas-heading">
+						<p class="eyebrow">{copy.areasKicker}</p>
+						<h2>{copy.areasTitle}</h2>
+					</div>
+					<div class="areas-grid">
+						{copy.areas.map(([title, description], index) => (
+							<article>
+								<span>/{String(index + 1).padStart(2, '0')}</span>
+								<h3>{title}</h3>
+								<p>{description}</p>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="sharing-section">
+				<div>
+					<p class="eyebrow">{copy.sharingKicker}</p>
+					<h2>{copy.sharingTitle}</h2>
+				</div>
+				<div>
+					<p>{copy.sharingText}</p>
+					<div class="sharing-actions">
+						<a class="button primary" href={isPt ? `${BASE}/projects/pt/` : `${BASE}/projects/`}>{copy.projectsLink} <span aria-hidden="true">↗</span></a>
+						<a class="button on-dark secondary" href={isPt ? `${BASE}/blog/pt/` : `${BASE}/blog/`}>{copy.articlesLink} <span aria-hidden="true">→</span></a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<Footer lang={lang} />
+	</body>
+</html>
+
+<style>
+	main { width: 100%; max-width: none; padding: 0; }
+
+	.about-hero {
+		padding: 6rem 1.5rem;
+		background: var(--ink);
+		color: #fff;
+	}
+
+	.about-hero-inner {
+		display: grid;
+		grid-template-columns: 1fr 330px;
+		align-items: center;
+		gap: 5rem;
+		width: var(--page-width);
+		max-width: 100%;
+		margin: auto;
+	}
+
+	.about-hero .eyebrow { color: var(--cyan); }
+
+	h1 {
+		max-width: 850px;
+		margin: 0;
+		color: #fff;
+		font-size: clamp(3.2rem, 6.5vw, 6.4rem);
+		letter-spacing: -0.065em;
+	}
+
+	.lead { max-width: 650px; margin: 2rem 0 0; color: rgba(255, 255, 255, 65%); font-size: 1.15rem; }
+
+	.profile-mark {
+		padding: 1.5rem;
+		border: 1px solid rgba(255, 255, 255, 20%);
+		background-image: linear-gradient(rgba(120, 236, 237, 5%) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 236, 237, 5%) 1px, transparent 1px);
+		background-size: 24px 24px;
+	}
+
+	.profile-mark > span { color: var(--cyan); font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.08em; }
+	.profile-mark > strong { display: block; margin: 1.5rem 0; color: var(--lime); font-family: var(--font-mono); font-size: 8rem; line-height: 1; letter-spacing: -0.12em; }
+	.profile-mark > div { display: flex; flex-direction: column; gap: 0.35rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 18%); }
+	.profile-mark small { color: rgba(255, 255, 255, 65%); font-family: var(--font-mono); font-size: 0.65rem; }
+	.profile-mark small::before { margin-right: 0.5rem; color: var(--cyan); content: "+"; }
+
+	.intro-section {
+		display: grid;
+		grid-template-columns: 0.85fr 1.15fr;
+		gap: clamp(3rem, 8vw, 8rem);
+		width: var(--page-width);
+		max-width: calc(100% - 3rem);
+		margin: auto;
+		padding: 6rem 0;
+	}
+
+	.intro-heading h2 { margin: 0; }
+	.intro-lead { margin-bottom: 3rem; color: rgb(var(--gray-dark)); font-size: 1.25rem; line-height: 1.65; }
+
+	.practices article {
+		display: grid;
+		grid-template-columns: 45px 1fr;
+		gap: 1rem;
+		padding: 1.5rem 0;
+		border-top: 1px solid rgb(var(--gray-light));
+	}
+
+	.practices article > span { color: var(--accent); font-family: var(--font-mono); font-size: 0.72rem; }
+	.practices h3 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+	.practices p { margin: 0; color: rgb(var(--gray)); font-size: 0.92rem; }
+
+	.areas-section { padding: 6rem 1.5rem; background: #e6ebe8; }
+	.areas-inner { width: var(--page-width); max-width: 100%; margin: auto; }
+	.areas-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 3rem; }
+	.areas-heading h2 { margin: 0; }
+
+	.areas-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgb(var(--gray)); border-left: 1px solid rgb(var(--gray)); }
+	.areas-grid article { min-height: 220px; padding: 1.5rem; border-right: 1px solid rgb(var(--gray)); border-bottom: 1px solid rgb(var(--gray)); }
+	.areas-grid span { color: var(--accent); font-family: var(--font-mono); font-size: 0.7rem; }
+	.areas-grid h3 { margin: 2rem 0 0.8rem; font-size: 1.3rem; }
+	.areas-grid p { margin: 0; color: rgb(var(--gray)); font-size: 0.87rem; line-height: 1.6; }
+
+	.sharing-section {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(3rem, 8vw, 8rem);
+		width: var(--page-width);
+		max-width: calc(100% - 3rem);
+		margin: 6rem auto;
+		padding: clamp(2rem, 5vw, 4rem);
+		background: var(--ink);
+		color: #fff;
+	}
+
+	.sharing-section .eyebrow { color: var(--cyan); }
+	.sharing-section h2 { margin: 0; color: #fff; }
+	.sharing-section > div:last-child > p { color: rgba(255, 255, 255, 65%); }
+	.sharing-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+	@media (max-width: 900px) {
+		.about-hero-inner { grid-template-columns: 1fr 250px; gap: 2rem; }
+		.profile-mark > strong { font-size: 6rem; }
+		.intro-section { grid-template-columns: 1fr; gap: 2rem; }
+		.areas-grid { grid-template-columns: 1fr 1fr; }
+	}
+
+	@media (max-width: 720px) {
+		.about-hero { padding: 4.5rem 1rem; }
+		.about-hero-inner { grid-template-columns: 1fr; }
+		.profile-mark { width: 100%; max-width: 330px; }
+		.intro-section { max-width: calc(100% - 2rem); padding: 4.5rem 0; }
+		.areas-section { padding: 4.5rem 1rem; }
+		.areas-grid { grid-template-columns: 1fr; }
+		.areas-grid article { min-height: auto; }
+		.sharing-section { grid-template-columns: 1fr; max-width: calc(100% - 2rem); margin: 4rem auto; gap: 2rem; }
+	}
+</style>

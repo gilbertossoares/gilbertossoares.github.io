@@ -12,19 +12,15 @@ type Props = { post: CollectionEntry<'blog'> };
 
 const { post } = Astro.props;
 const { title, description, pubDate, updatedDate, heroImage, lang, tags } = post.data;
-
 const translation = post.data.translationKey
 	? (await getCollection('blog')).find(
 			(p) => p.data.translationKey === post.data.translationKey && p.id !== post.id,
 		)
 	: undefined;
-
 const translations = [post, translation]
 	.filter((p): p is CollectionEntry<'blog'> => p !== undefined)
 	.sort((a) => (a.data.lang === 'pt-BR' ? -1 : 1));
-
 const minutes = readingTime(post.body ?? '');
-
 const isPt = lang === 'pt-BR';
 const publishedLabel = isPt ? 'Publicado em' : 'Published on';
 const updatedLabel = isPt ? 'Atualizado em' : 'Updated on';
@@ -37,7 +33,8 @@ const switchTo = translation
 	: undefined;
 ---
 
-<html lang={lang === 'pt-BR' ? 'pt-BR' : 'en'}>
+<!doctype html>
+<html lang={lang}>
 	<head>
 		<BaseHead
 			title={title}
@@ -51,201 +48,89 @@ const switchTo = translation
 					}))
 				: undefined}
 		/>
-
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0 auto;
-			}
-
-			article {
-				padding-bottom: 3rem;
-			}
-
-			.hero-image {
-				width: 100%;
-				margin-top: 2rem;
-			}
-
-			.hero-image img {
-				display: block;
-				width: 100%;
-				max-width: 1020px;
-				height: auto;
-				margin: 0 auto;
-				border-radius: 16px;
-				box-shadow: var(--box-shadow);
-			}
-
-			.prose {
-				width: 800px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1.5em 1em;
-				color: rgb(var(--gray-dark));
-			}
-
-			.title {
-				margin-bottom: 2em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1.2;
-			}
-
-			.title h1 {
-				margin: 0.4em 0 0.6em 0;
-				font-size: clamp(2rem, 5vw, 3.5rem);
-			}
-
-			.description {
-				max-width: 680px;
-				margin: 0 auto 1.5em auto;
-				color: rgb(var(--gray));
-				font-size: 1.1rem;
-				line-height: 1.6;
-			}
-
-			.lang-switch {
-				display: inline-block;
-				margin-bottom: 1em;
-				padding: 0.35rem 0.9rem;
-				border: 1px solid rgb(var(--gray-light));
-				border-radius: 999px;
-				color: rgb(var(--gray-dark));
-				font-size: 0.85rem;
-				font-weight: 700;
-				text-decoration: none;
-			}
-
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-				font-size: 0.95rem;
-			}
-
-			.tags {
-				display: flex;
-				flex-wrap: wrap;
-				justify-content: center;
-				gap: 0.5rem;
-				margin: 0 auto 0.5em auto;
-			}
-
-			.tags span {
-				padding: 0.2rem 0.55rem;
-				border-radius: 999px;
-				background: rgba(var(--gray-light), 60%);
-				color: rgb(var(--gray-dark));
-				font-size: 0.8rem;
-				font-weight: 700;
-			}
-
-			.last-updated-on {
-				margin-top: 0.25em;
-				font-style: italic;
-			}
-
-			hr {
-				border: none;
-				border-top: 1px solid rgb(var(--gray-light));
-				margin-top: 2em;
-			}
-
-			.content {
-				max-width: 760px;
-				margin: 0 auto;
-			}
-
-			.content :global(p),
-			.content :global(ul),
-			.content :global(ol),
-			.content :global(blockquote),
-			.content :global(pre),
-			.content :global(table) {
-				max-width: 760px;
-				margin-left: auto;
-				margin-right: auto;
-			}
-
-			.content :global(p) {
-				line-height: 1.75;
-				margin-bottom: 1.5em;
-			}
-
-			.content :global(img) {
-				display: block;
-				max-width: 100%;
-				margin: 2rem auto;
-			}
-		</style>
 	</head>
 
 	<body>
-		<Header />
+		<Header lang={lang} alternateHref={switchTo?.href ?? (isPt ? `${BASE}/blog/` : `${BASE}/blog/pt/`)} />
 
-		<main>
+		<main id="main-content">
 			<article>
-				{
-					heroImage && (
-						<div class="hero-image">
-							<Image width={1020} height={510} src={heroImage} alt={`${title} cover image`} />
+				<header class="article-header">
+					<div class="article-header-inner">
+						<p class="eyebrow">{isPt ? 'Notas de campo / Artigo' : 'Field notes / Article'}</p>
+						<h1 id="article-title">{title}</h1>
+						{description && <p class="description">{description}</p>}
+						<div class="article-meta">
+							<span>{publishedLabel} <FormattedDate date={pubDate} lang={lang} /></span>
+							<span aria-hidden="true">·</span>
+							<span>{readingLabel}</span>
 						</div>
-					)
-				}
+						{updatedDate && <p class="last-updated-on">{updatedLabel} <FormattedDate date={updatedDate} lang={lang} /></p>}
+						{tags?.length > 0 && <div class="tags">{tags.map((tag) => <span>{tag}</span>)}</div>}
+					</div>
+				</header>
+
+				{heroImage && (
+					<div class="hero-image">
+						<Image width={1200} height={630} src={heroImage} alt={isPt ? `Imagem de capa: ${title}` : `${title} cover image`} />
+					</div>
+				)}
 
 				<div class="prose">
-					<header class="title" aria-labelledby="article-title">
-						{
-							switchTo && (
-								<a class="lang-switch" href={switchTo.href}>
-									{switchTo.label}
-								</a>
-							)
-						}
-
-						<div class="date">
-							{publishedLabel} <FormattedDate date={pubDate} /> · {readingLabel}
-
-							{
-								updatedDate && (
-									<div class="last-updated-on">
-										{updatedLabel} <FormattedDate date={updatedDate} />
-									</div>
-								)
-							}
-						</div>
-
-						<h1 id="article-title">{title}</h1>
-
-						{
-							description && (
-								<p class="description">
-									{description}
-								</p>
-							)
-						}
-
-						{
-							tags?.length > 0 && (
-								<div class="tags">
-									{tags.map((tag) => (
-										<span>{tag}</span>
-									))}
-								</div>
-							)
-						}
-
-						<hr />
-					</header>
-
 					<div class="content">
 						<slot />
 					</div>
 				</div>
+
+				<footer class="article-end">
+					<p>{isPt ? 'Continue explorando' : 'Keep exploring'}</p>
+					<div>
+						<a href={isPt ? `${BASE}/blog/pt/` : `${BASE}/blog/`}>{isPt ? 'Todos os artigos' : 'All articles'} <span aria-hidden="true">→</span></a>
+						{switchTo && <a href={switchTo.href}>{switchTo.label} <span aria-hidden="true">↗</span></a>}
+					</div>
+				</footer>
 			</article>
 		</main>
 
-		<Footer />
+		<Footer lang={lang} />
 	</body>
 </html>
+
+<style>
+	main { width: 100%; max-width: none; padding: 0; }
+	article { padding-bottom: 5rem; }
+
+	.article-header { padding: 5.5rem 1.5rem 8rem; background: var(--ink); color: #fff; }
+	.article-header-inner { width: 940px; max-width: 100%; margin: auto; }
+	.article-header .eyebrow { color: var(--cyan); }
+	.article-header h1 { margin: 0; color: #fff; font-size: clamp(2.8rem, 6vw, 5.5rem); letter-spacing: -0.055em; }
+	.description { max-width: 760px; margin: 1.5rem 0; color: rgba(255, 255, 255, 65%); font-size: 1.15rem; line-height: 1.65; }
+	.article-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; color: rgba(255, 255, 255, 55%); font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; }
+	.last-updated-on { margin: 0.5rem 0 0; color: rgba(255, 255, 255, 50%); font-size: 0.8rem; font-style: italic; }
+	.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+	.tags span { padding: 0.25rem 0.6rem; border: 1px solid rgba(255, 255, 255, 22%); border-radius: 999px; color: var(--cyan); font-family: var(--font-mono); font-size: 0.68rem; }
+
+	.hero-image { width: 1080px; max-width: calc(100% - 3rem); margin: -4.5rem auto 0; }
+	.hero-image img { display: block; width: 100%; height: auto; max-height: 610px; margin: 0 auto; border: 6px solid var(--paper); border-radius: 0.5rem; object-fit: cover; box-shadow: var(--box-shadow); }
+
+	.prose { width: 800px; max-width: calc(100% - 2rem); margin: auto; padding: 4rem 1em 2rem; color: rgb(var(--gray-dark)); }
+	.content { max-width: var(--reading-width); margin: 0 auto; }
+	.content :global(p), .content :global(ul), .content :global(ol), .content :global(blockquote), .content :global(pre), .content :global(table) { max-width: var(--reading-width); margin-left: auto; margin-right: auto; }
+	.content :global(p) { line-height: 1.8; margin-bottom: 1.5em; }
+	.content :global(img) { display: block; max-width: 100%; margin: 2.5rem auto; }
+	.content :global(h2) { margin-top: 3.5rem; }
+	.content :global(h3) { margin-top: 2.8rem; }
+
+	.article-end { width: var(--reading-width); max-width: calc(100% - 3rem); margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgb(var(--gray-light)); }
+	.article-end > p { margin-bottom: 1rem; color: rgb(var(--gray)); font-family: var(--font-mono); font-size: 0.67rem; text-transform: uppercase; }
+	.article-end > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+	.article-end a { color: rgb(var(--black)); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+	.article-end a span { color: var(--accent); }
+
+	@media (max-width: 720px) {
+		.article-header { padding: 4rem 1rem 6.5rem; }
+		.hero-image { max-width: calc(100% - 2rem); margin-top: -3.5rem; }
+		.hero-image img { border-width: 4px; }
+		.prose { padding-top: 3rem; }
+	}
+</style>

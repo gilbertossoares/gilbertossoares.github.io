@@ -14,199 +14,162 @@ interface Props {
 
 const { lang } = Astro.props;
 const isPt = lang === 'pt-BR';
-
 const title = isPt ? 'Artigos' : 'Articles';
 const description = isPt
 	? 'Artigos técnicos sobre Inteligência Artificial, Cloud, Dados e Arquitetura de Soluções.'
 	: 'Technical articles about Artificial Intelligence, Cloud, Data and Solution Architecture.';
-
-const otherLang = isPt
-	? { href: `${BASE}/blog/`, label: 'Read in English' }
-	: { href: `${BASE}/blog/pt/`, label: 'Ler em Português' };
-
+const alternateHref = isPt ? `${BASE}/blog/` : `${BASE}/blog/pt/`;
 const posts = (await getCollection('blog'))
 	.filter((post) => !post.data.draft && post.data.lang === lang)
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const featuredPost = posts[0];
+const remainingPosts = posts.slice(1);
 ---
 
 <!doctype html>
 <html lang={lang}>
 	<head>
-		<BaseHead title={title} description={description} lang={lang} />
+		<BaseHead
+			title={title}
+			description={description}
+			lang={lang}
+			translations={[
+				{ hreflang: 'en', href: `${BASE}/blog/` },
+				{ hreflang: 'pt-BR', href: `${BASE}/blog/pt/` },
+			]}
+		/>
 	</head>
 
 	<body>
-		<Header />
+		<Header lang={lang} alternateHref={alternateHref} />
 
-		<main>
-			<section class="hero">
-				<p class="eyebrow">{isPt ? 'Escrita' : 'Writing'}</p>
-				<h1>{title}</h1>
-				<p>
-					{
-						isPt
-							? 'Notas técnicas, ensaios e explorações práticas sobre IA, cloud, dados, arquitetura e engenharia de software.'
-							: 'Technical notes, essays and practical explorations about AI, cloud, data, architecture and software engineering.'
-					}
-				</p>
-				<a class="lang-toggle" href={otherLang.href}>{otherLang.label}</a>
+		<main id="main-content">
+			<section class="blog-hero">
+				<div class="blog-hero-inner">
+					<div>
+						<p class="eyebrow">{isPt ? 'Escrita / Pesquisa / Prática' : 'Writing / Research / Practice'}</p>
+						<h1>{isPt ? 'Ideias para construir melhor.' : 'Ideas for building better.'}</h1>
+						<p class="lead">{isPt
+							? 'Notas técnicas e ensaios sobre IA, cloud, dados e as decisões que conectam uma arquitetura ao mundo real.'
+							: 'Technical notes and essays on AI, cloud, data and the decisions that connect architecture to the real world.'}</p>
+					</div>
+					<div class="post-count"><strong>{String(posts.length).padStart(2, '0')}</strong><span>{isPt ? 'artigos publicados' : 'published articles'}</span></div>
+				</div>
 			</section>
 
-			<section class="post-list">
-				{
-					posts.map((post) => (
-						<article class="post-card">
-							<a href={`${BASE}/blog/${post.id}/`}>
-								{post.data.heroImage && (
-									<Image
-										width={720}
-										height={360}
-										src={post.data.heroImage}
-										alt={`${post.data.title} cover image`}
-									/>
-								)}
+			{featuredPost && (
+				<section class="featured-section" aria-labelledby="featured-title">
+					<p class="eyebrow">{isPt ? 'Publicação mais recente' : 'Latest publication'}</p>
+					<article class="featured-post">
+						<a class="featured-image" href={`${BASE}/blog/${featuredPost.id}/`} tabindex="-1" aria-hidden="true">
+							{featuredPost.data.heroImage && <Image width={1000} height={600} src={featuredPost.data.heroImage} alt="" />}
+							<span>/01</span>
+						</a>
+						<div class="featured-copy">
+							<div class="meta">
+								<FormattedDate date={featuredPost.data.pubDate} lang={lang} />
+								<span>·</span>
+								<span>{readingTime(featuredPost.body ?? '')} {isPt ? 'min de leitura' : 'min read'}</span>
+							</div>
+							<h2 id="featured-title"><a href={`${BASE}/blog/${featuredPost.id}/`}>{featuredPost.data.title}</a></h2>
+							<p>{featuredPost.data.description}</p>
+							{featuredPost.data.tags?.length > 0 && <div class="tags">{featuredPost.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>}
+							<a class="button secondary" href={`${BASE}/blog/${featuredPost.id}/`}>{isPt ? 'Ler artigo' : 'Read article'} <span aria-hidden="true">→</span></a>
+						</div>
+					</article>
+				</section>
+			)}
 
+			{remainingPosts.length > 0 && (
+				<section class="archive-section" aria-labelledby="archive-title">
+					<div class="archive-heading">
+						<p class="eyebrow">{isPt ? 'Arquivo' : 'Archive'}</p>
+						<h2 id="archive-title">{isPt ? 'Continue explorando.' : 'Keep exploring.'}</h2>
+					</div>
+					<div class="post-grid">
+						{remainingPosts.map((post, index) => (
+							<article class="post-card">
+								<a class="post-image" href={`${BASE}/blog/${post.id}/`} tabindex="-1" aria-hidden="true">
+									{post.data.heroImage && <Image width={720} height={420} src={post.data.heroImage} alt="" />}
+									<span>/{String(index + 2).padStart(2, '0')}</span>
+								</a>
 								<div class="post-content">
 									<div class="meta">
-										<FormattedDate date={post.data.pubDate} />
-										<span>•</span>
-										<span>{readingTime(post.body ?? '')} {isPt ? 'min de leitura' : 'min read'}</span>
+										<FormattedDate date={post.data.pubDate} lang={lang} />
+										<span>·</span>
+										<span>{readingTime(post.body ?? '')} min</span>
 									</div>
-
-									<h2>{post.data.title}</h2>
-
+									<h3><a href={`${BASE}/blog/${post.id}/`}>{post.data.title}</a></h3>
 									<p>{post.data.description}</p>
-
-									{post.data.tags?.length > 0 && (
-										<div class="tags">
-											{post.data.tags.map((tag) => (
-												<span>{tag}</span>
-											))}
-										</div>
-									)}
+									{post.data.tags?.length > 0 && <div class="tags">{post.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>}
+									<a class="read-link" href={`${BASE}/blog/${post.id}/`}>{isPt ? 'Ler artigo' : 'Read article'} <span aria-hidden="true">→</span></a>
 								</div>
-							</a>
-						</article>
-					))
-				}
-			</section>
+							</article>
+						))}
+					</div>
+				</section>
+			)}
 		</main>
 
-		<Footer />
+		<Footer lang={lang} />
 	</body>
 </html>
 
 <style>
-	.hero {
-		margin-bottom: 2.5rem;
-	}
+	main { width: 100%; max-width: none; padding: 0; }
 
-	.eyebrow {
-		color: var(--accent);
-		font-weight: 700;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		font-size: 0.9rem;
-		margin-bottom: 0.5rem;
-	}
+	.blog-hero { padding: 6rem 1.5rem; background: var(--ink); color: #fff; }
+	.blog-hero-inner { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 3rem; width: var(--page-width); max-width: 100%; margin: auto; }
+	.blog-hero .eyebrow { color: var(--cyan); }
+	h1 { max-width: 900px; margin: 0; color: #fff; font-size: clamp(3.2rem, 6.5vw, 6.4rem); letter-spacing: -0.065em; }
+	.lead { max-width: 700px; margin: 2rem 0 0; color: rgba(255, 255, 255, 65%); font-size: 1.15rem; }
 
-	.hero p:last-of-type {
-		font-size: 1.15rem;
-		color: rgb(var(--gray));
-	}
+	.post-count { display: flex; flex-direction: column; max-width: 130px; padding-left: 1.5rem; border-left: 1px solid rgba(255, 255, 255, 20%); }
+	.post-count strong { color: var(--lime); font-family: var(--font-mono); font-size: 4rem; line-height: 1; }
+	.post-count span { margin-top: 0.8rem; color: rgba(255, 255, 255, 55%); font-family: var(--font-mono); font-size: 0.65rem; line-height: 1.5; text-transform: uppercase; }
 
-	.lang-toggle {
-		display: inline-block;
-		margin-top: 1.25rem;
-		padding: 0.5rem 1rem;
-		border: 1px solid rgb(var(--gray-light));
-		border-radius: 999px;
-		color: rgb(var(--gray-dark));
-		font-weight: 700;
-		font-size: 0.9rem;
-		text-decoration: none;
-	}
+	.featured-section,
+	.archive-section { width: var(--page-width); max-width: calc(100% - 3rem); margin: auto; padding: 5rem 0; }
+	.featured-post { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+	.featured-image { position: relative; display: block; height: 410px; background: var(--ink-soft); overflow: hidden; }
+	.featured-image img, .post-image img { width: 100%; height: 100%; border-radius: 0; object-fit: cover; transition: transform 400ms ease, filter 400ms ease; }
+	.featured-image img { filter: saturate(0.8); }
+	.featured-image:hover img, .post-image:hover img { filter: saturate(1.1); transform: scale(1.03); }
+	.featured-image > span, .post-image > span { position: absolute; right: 0.75rem; bottom: 0.65rem; padding: 0.2rem 0.4rem; background: var(--lime); color: var(--ink); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; }
 
-	.post-list {
-		display: grid;
-		gap: 1.5rem;
-	}
+	.meta { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; color: rgb(var(--gray)); font-family: var(--font-mono); font-size: 0.67rem; text-transform: uppercase; }
+	.featured-copy h2 { margin: 1rem 0; font-size: clamp(2rem, 4vw, 3.5rem); }
+	.featured-copy h2 a, .post-card h3 a { color: rgb(var(--black)); text-decoration: none; }
+	.featured-copy h2 a:hover, .post-card h3 a:hover { color: var(--accent); }
+	.featured-copy > p { color: rgb(var(--gray)); }
+	.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0 1.5rem; }
 
-	.post-card {
-		border: 1px solid rgb(var(--gray-light));
-		border-radius: 18px;
-		background: rgba(255, 255, 255, 0.78);
-		box-shadow: var(--box-shadow);
-		overflow: hidden;
-	}
+	.archive-section { padding-top: 1rem; }
+	.archive-heading { margin-bottom: 2.5rem; }
+	.archive-heading h2 { margin: 0; }
+	.post-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem 2rem; }
+	.post-card { min-width: 0; border-top: 3px solid var(--ink); }
+	.post-image { position: relative; display: block; height: 270px; margin-bottom: 1.4rem; background: var(--ink-soft); overflow: hidden; }
+	.post-image img { filter: saturate(0.75); }
+	.post-card h3 { margin: 0.8rem 0; font-size: clamp(1.45rem, 2.5vw, 2rem); }
+	.post-card p { color: rgb(var(--gray)); font-size: 0.92rem; }
+	.read-link { color: rgb(var(--black)); font-size: 0.82rem; font-weight: 700; text-decoration: none; }
+	.read-link span { display: inline-block; margin-left: 0.4rem; color: var(--accent); transition: transform 180ms ease; }
+	.read-link:hover span { transform: translateX(4px); }
 
-	.post-card a {
-		display: grid;
-		grid-template-columns: 240px 1fr;
-		gap: 1.25rem;
-		color: rgb(var(--gray-dark));
-		text-decoration: none;
-	}
-
-	.post-card img {
-		width: 100%;
-		height: 100%;
-		min-height: 180px;
-		object-fit: cover;
-		border-radius: 0;
-	}
-
-	.post-content {
-		padding: 1.25rem 1.25rem 1.25rem 0;
-	}
-
-	.meta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-		align-items: center;
-		margin-bottom: 0.5rem;
-		color: rgb(var(--gray));
-		font-size: 0.9rem;
-		font-weight: 700;
-	}
-
-	.post-card h2 {
-		margin: 0 0 0.75rem;
-		font-size: 1.6rem;
-	}
-
-	.post-card p {
-		margin-bottom: 1rem;
-		line-height: 1.6;
-	}
-
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-	}
-
-	.tags span {
-		padding: 0.2rem 0.55rem;
-		border-radius: 999px;
-		background: rgba(var(--gray-light), 60%);
-		color: rgb(var(--gray-dark));
-		font-size: 0.8rem;
-		font-weight: 700;
+	@media (max-width: 850px) {
+		.featured-post { grid-template-columns: 1fr; }
+		.featured-image { height: 360px; }
 	}
 
 	@media (max-width: 720px) {
-		.post-card a {
-			grid-template-columns: 1fr;
-		}
-
-		.post-content {
-			padding: 1.25rem;
-		}
-
-		.post-card img {
-			min-height: auto;
-		}
+		.blog-hero { padding: 4.5rem 1rem; }
+		.blog-hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+		.post-count { max-width: none; padding: 1rem 0 0; border-top: 1px solid rgba(255, 255, 255, 20%); border-left: 0; }
+		.featured-section, .archive-section { max-width: calc(100% - 2rem); padding: 4rem 0; }
+		.archive-section { padding-top: 0; }
+		.featured-image { height: 260px; }
+		.post-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+		.post-image { height: 240px; }
 	}
 </style>

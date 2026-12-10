@@ -1,0 +1,275 @@
+---
+import BaseHead from './BaseHead.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import ProjectCard from './ProjectCard.astro';
+import { BASE } from '../consts';
+import { projects } from '../data/projects';
+
+interface Props {
+	lang: 'en' | 'pt-BR';
+}
+
+const { lang } = Astro.props;
+const isPt = lang === 'pt-BR';
+const copy = {
+	en: {
+		title: 'Projects',
+		description: 'Public projects and technical experiments by Gilberto Santos across Azure AI, privacy, RAG, agents and vector search.',
+		eyebrow: 'Experiments / Code / Evidence',
+		headline: 'Built to explore. Shared to be useful.',
+		lead: 'Public repositories where architecture becomes something you can inspect, run and challenge.',
+		countLabel: 'Public projects featured',
+		principles: [
+			['01', 'Start with a problem', 'Technology follows a concrete need, not the other way around.'],
+			['02', 'Make trade-offs visible', 'Architecture is a sequence of choices and constraints.'],
+			['03', 'Share the evidence', 'Code and methodology matter more than polished claims.'],
+		],
+		sectionKicker: 'Selected repositories',
+		sectionTitle: 'From idea to working artifact.',
+		sectionText: 'Three experiments connected by one theme: making applied AI more practical, measurable and responsible.',
+		githubTitle: 'The work continues on GitHub.',
+		githubText: 'Explore these repositories and other technical experiments, workshops and prototypes.',
+	},
+	'pt-BR': {
+		title: 'Projetos',
+		description: 'Projetos públicos e experimentos técnicos de Gilberto Santos em Azure AI, privacidade, RAG, agentes e busca vetorial.',
+		eyebrow: 'Experimentos / Código / Evidência',
+		headline: 'Construídos para explorar. Compartilhados para serem úteis.',
+		lead: 'Repositórios públicos onde arquitetura vira algo que você pode inspecionar, executar e questionar.',
+		countLabel: 'Projetos públicos em destaque',
+		principles: [
+			['01', 'Comece pelo problema', 'A tecnologia segue uma necessidade concreta, não o contrário.'],
+			['02', 'Explicite os trade-offs', 'Arquitetura é uma sequência de escolhas e restrições.'],
+			['03', 'Compartilhe a evidência', 'Código e metodologia valem mais do que promessas polidas.'],
+		],
+		sectionKicker: 'Repositórios selecionados',
+		sectionTitle: 'Da ideia ao artefato funcional.',
+		sectionText: 'Três experimentos conectados por um tema: tornar a IA aplicada mais prática, mensurável e responsável.',
+		githubTitle: 'O trabalho continua no GitHub.',
+		githubText: 'Explore estes repositórios e outros experimentos técnicos, workshops e protótipos.',
+	},
+}[lang];
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<BaseHead
+			title={copy.title}
+			description={copy.description}
+			lang={lang}
+			translations={[
+				{ hreflang: 'en', href: `${BASE}/projects/` },
+				{ hreflang: 'pt-BR', href: `${BASE}/projects/pt/` },
+			]}
+		/>
+	</head>
+
+	<body>
+		<Header lang={lang} alternateHref={isPt ? `${BASE}/projects/` : `${BASE}/projects/pt/`} />
+
+		<main id="main-content">
+			<section class="page-hero">
+				<div class="page-hero-inner">
+					<div>
+						<p class="eyebrow">{copy.eyebrow}</p>
+						<h1>{copy.headline}</h1>
+						<p class="lead">{copy.lead}</p>
+					</div>
+					<div class="hero-count" aria-label={`${projects.length} ${copy.countLabel}`}>
+						<strong>0{projects.length}</strong>
+						<span>{copy.countLabel}</span>
+					</div>
+				</div>
+			</section>
+
+			<section class="principles" aria-label={isPt ? 'Princípios dos projetos' : 'Project principles'}>
+				{copy.principles.map(([number, title, description]) => (
+					<article>
+						<span>{number}</span>
+						<h2>{title}</h2>
+						<p>{description}</p>
+					</article>
+				))}
+			</section>
+
+			<section class="projects-content">
+				<div class="section-heading">
+					<p class="eyebrow">{copy.sectionKicker}</p>
+					<h2>{copy.sectionTitle}</h2>
+					<p>{copy.sectionText}</p>
+				</div>
+				<div class="project-grid">
+					{projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+				</div>
+			</section>
+
+			<section class="github-callout">
+				<div>
+					<p class="eyebrow">OPEN SOURCE / LEARNING IN PUBLIC</p>
+					<h2>{copy.githubTitle}</h2>
+					<p>{copy.githubText}</p>
+				</div>
+				<a class="button primary" href="https://github.com/gilbertossoares" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+			</section>
+		</main>
+
+		<Footer lang={lang} />
+	</body>
+</html>
+
+<style>
+	main {
+		width: 100%;
+		max-width: none;
+		padding: 0;
+	}
+
+	.page-hero {
+		padding: 6rem 1.5rem;
+		background: var(--ink);
+		color: #fff;
+	}
+
+	.page-hero-inner {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: end;
+		gap: 4rem;
+		width: var(--page-width);
+		max-width: 100%;
+		margin: auto;
+	}
+
+	.page-hero .eyebrow { color: var(--cyan); }
+
+	h1 {
+		max-width: 900px;
+		margin: 0;
+		color: #fff;
+		font-size: clamp(3.2rem, 6.5vw, 6.4rem);
+		letter-spacing: -0.065em;
+	}
+
+	.lead {
+		max-width: 670px;
+		margin: 2rem 0 0;
+		color: rgba(255, 255, 255, 65%);
+		font-size: 1.15rem;
+	}
+
+	.hero-count {
+		display: flex;
+		flex-direction: column;
+		max-width: 140px;
+		padding-left: 1.5rem;
+		border-left: 1px solid rgba(255, 255, 255, 20%);
+	}
+
+	.hero-count strong {
+		color: var(--lime);
+		font-family: var(--font-mono);
+		font-size: 4rem;
+		line-height: 1;
+	}
+
+	.hero-count span {
+		margin-top: 0.8rem;
+		color: rgba(255, 255, 255, 55%);
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		line-height: 1.5;
+		text-transform: uppercase;
+	}
+
+	.principles {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		width: var(--page-width);
+		max-width: calc(100% - 3rem);
+		margin: auto;
+		padding: 3rem 0;
+		border-bottom: 1px solid rgb(var(--gray-light));
+	}
+
+	.principles article {
+		padding: 0 2rem;
+		border-right: 1px solid rgb(var(--gray-light));
+	}
+
+	.principles article:first-child { padding-left: 0; }
+	.principles article:last-child { padding-right: 0; border-right: 0; }
+
+	.principles span {
+		color: var(--accent);
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+	}
+
+	.principles h2 {
+		margin: 0.6rem 0;
+		font-size: 1.2rem;
+		letter-spacing: -0.02em;
+	}
+
+	.principles p {
+		margin: 0;
+		color: rgb(var(--gray));
+		font-size: 0.85rem;
+		line-height: 1.6;
+	}
+
+	.projects-content {
+		width: var(--page-width);
+		max-width: calc(100% - 3rem);
+		margin: auto;
+		padding: 5rem 0 6rem;
+	}
+
+	.section-heading { max-width: 760px; margin-bottom: 2.5rem; }
+	.section-heading h2 { margin: 0 0 1rem; }
+	.section-heading > p:last-child { color: rgb(var(--gray)); }
+
+	.project-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.github-callout {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 3rem;
+		width: var(--page-width);
+		max-width: calc(100% - 3rem);
+		margin: 0 auto 6rem;
+		padding: clamp(2rem, 5vw, 4rem);
+		background: var(--ink);
+		color: #fff;
+	}
+
+	.github-callout .eyebrow { color: var(--cyan); }
+	.github-callout h2 { margin: 0 0 1rem; color: #fff; }
+	.github-callout p:not(.eyebrow) { max-width: 650px; margin: 0; color: rgba(255, 255, 255, 60%); }
+	.github-callout .button { flex-shrink: 0; }
+
+	@media (max-width: 950px) {
+		.project-grid { grid-template-columns: 1fr 1fr; }
+		.project-grid :global(.project-card:last-child) { grid-column: 1 / -1; }
+	}
+
+	@media (max-width: 720px) {
+		.page-hero { padding: 4.5rem 1rem; }
+		.page-hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+		.hero-count { max-width: none; padding: 1.2rem 0 0; border-top: 1px solid rgba(255, 255, 255, 20%); border-left: 0; }
+		.principles { grid-template-columns: 1fr; max-width: calc(100% - 2rem); }
+		.principles article, .principles article:first-child, .principles article:last-child { padding: 1.5rem 0; border-right: 0; border-bottom: 1px solid rgb(var(--gray-light)); }
+		.principles article:last-child { border-bottom: 0; }
+		.projects-content { max-width: calc(100% - 2rem); padding: 4rem 0; }
+		.project-grid { grid-template-columns: 1fr; }
+		.project-grid :global(.project-card:last-child) { grid-column: auto; }
+		.github-callout { align-items: flex-start; flex-direction: column; max-width: calc(100% - 2rem); margin-bottom: 4rem; }
+	}
+</style>

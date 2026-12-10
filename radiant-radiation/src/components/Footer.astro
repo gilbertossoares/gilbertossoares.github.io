@@ -1,56 +1,115 @@
 ---
+import { BASE } from '../consts';
+
+interface Props {
+	lang?: 'en' | 'pt-BR';
+}
+
+const { lang = 'en' } = Astro.props;
+const isPt = lang === 'pt-BR';
 const today = new Date();
 ---
 
 <footer>
-	<p>
-		&copy; {today.getFullYear()} Gilberto Santos. All rights reserved.
-	</p>
+	<div class="footer-inner">
+		<div class="footer-statement">
+			<p class="footer-kicker">{isPt ? 'IDEIAS QUE SAEM DO PAPEL' : 'IDEAS THAT MOVE BEYOND THE SLIDE'}</p>
+			<h2>{isPt ? 'Arquitetura. IA. Impacto real.' : 'Architecture. AI. Real-world impact.'}</h2>
+			<p>{isPt ? 'Experimentos, artigos e aprendizados sobre construir sistemas inteligentes que funcionam além da demonstração.' : 'Experiments, articles and lessons on building intelligent systems that work beyond the demo.'}</p>
+		</div>
 
-	<p class="description">
-		Sharing knowledge about Artificial Intelligence, Cloud Architecture, Data and Software Engineering.
-	</p>
+		<div class="footer-links">
+			<a href="https://github.com/gilbertossoares" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+			<a href="https://www.linkedin.com/in/gilbertossoares" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+			<a href={isPt ? `${BASE}/blog/pt/` : `${BASE}/blog/`}>{isPt ? 'Ler os artigos' : 'Read the articles'} <span aria-hidden="true">→</span></a>
+		</div>
 
-	<div class="social-links">
-		<a href="https://github.com/gilbertossoares" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-			GitHub
-		</a>
-
-		<a href="https://www.linkedin.com/in/gilbertossoares" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-			LinkedIn
-		</a>
+		<div class="footer-bottom">
+			<p>&copy; {today.getFullYear()} Gilberto Santos.</p>
+			<p>{isPt ? 'Projetado para compartilhar conhecimento.' : 'Designed to share knowledge.'}</p>
+		</div>
 	</div>
 </footer>
 
 <style>
 	footer {
-		padding: 2em 1em 4em 1em;
-		background: linear-gradient(var(--gray-gradient)) no-repeat;
-		color: rgb(var(--gray));
-		text-align: center;
+		padding: 4.5rem 1.5rem 1.5rem;
+		background: var(--ink);
+		color: rgba(255, 255, 255, 62%);
 	}
 
-	footer p {
-		margin: 0.4em 0;
+	.footer-inner {
+		width: var(--page-width);
+		max-width: 100%;
+		margin: auto;
 	}
 
-	.description {
-		font-size: 0.95rem;
+	.footer-statement {
+		max-width: 760px;
 	}
 
-	.social-links {
+	.footer-kicker {
+		margin-bottom: 1rem;
+		color: var(--cyan);
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		letter-spacing: 0.1em;
+	}
+
+	h2 {
+		margin: 0 0 1rem;
+		color: #fff;
+		font-size: clamp(2rem, 5vw, 4rem);
+	}
+
+	.footer-statement > p:last-child {
+		max-width: 610px;
+		font-size: 1rem;
+		line-height: 1.7;
+	}
+
+	.footer-links {
 		display: flex;
-		justify-content: center;
-		gap: 1em;
-		margin-top: 1em;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin: 2rem 0 4rem;
 	}
 
-	.social-links a {
+	.footer-links a {
+		display: inline-flex;
+		align-items: center;
+		gap: 1.5rem;
+		padding: 0.65rem 0.9rem;
+		border: 1px solid rgba(255, 255, 255, 20%);
+		border-radius: 0.25rem;
+		color: #fff;
+		font-size: 0.82rem;
+		font-weight: 700;
 		text-decoration: none;
-		color: rgb(var(--gray));
 	}
 
-	.social-links a:hover {
-		color: rgb(var(--gray-dark));
+	.footer-links a:hover {
+		border-color: var(--lime);
+		color: var(--lime);
+	}
+
+	.footer-bottom {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-top: 1.2rem;
+		border-top: 1px solid rgba(255, 255, 255, 14%);
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+	}
+
+	.footer-bottom p {
+		margin: 0;
+	}
+
+	@media (max-width: 600px) {
+		footer { padding: 3.5rem 1rem 1rem; }
+		.footer-links { margin-bottom: 3rem; }
+		.footer-bottom { flex-direction: column; gap: 0.35rem; }
 	}
 </style>

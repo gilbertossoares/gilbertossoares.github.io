@@ -1,0 +1,231 @@
+---
+interface Props {
+	lang?: 'en' | 'pt-BR';
+}
+
+const { lang = 'en' } = Astro.props;
+const isPt = lang === 'pt-BR';
+const labels = isPt
+	? { business: 'Negócio', data: 'Dados', cloud: 'Cloud', value: 'Valor', systems: 'SISTEMAS', context: 'CONTEXTO', secure: 'Seguro', measurable: 'Mensurável', useful: 'Útil' }
+	: { business: 'Business', data: 'Data', cloud: 'Cloud', value: 'Value', systems: 'SYSTEMS', context: 'CONTEXT', secure: 'Secure', measurable: 'Measurable', useful: 'Useful' };
+---
+
+<div
+	class="architecture"
+	role="img"
+	aria-label={isPt
+		? 'Diagrama conectando negócio, dados e cloud a sistemas de IA seguros, mensuráveis e úteis.'
+		: 'Diagram connecting business, data and cloud to secure, measurable and useful AI systems.'}
+>
+	<div class="visual-header" aria-hidden="true">
+		<span>ARCHITECTURE / MAP</span>
+		<span class="status"><i></i> ONLINE</span>
+	</div>
+
+	<div class="diagram" aria-hidden="true">
+		<svg viewBox="0 0 500 410" preserveAspectRatio="none">
+			<path d="M105 92 C170 92 160 185 230 195" />
+			<path d="M395 92 C330 92 340 185 270 195" />
+			<path d="M105 320 C170 320 160 235 230 220" />
+			<path d="M395 320 C330 320 340 235 270 220" />
+			<circle cx="105" cy="92" r="4" />
+			<circle cx="395" cy="92" r="4" />
+			<circle cx="105" cy="320" r="4" />
+			<circle cx="395" cy="320" r="4" />
+		</svg>
+
+		<div class="node node-business"><span>01</span><strong>{labels.business}</strong></div>
+		<div class="node node-cloud"><span>02</span><strong>{labels.cloud}</strong></div>
+		<div class="node node-data"><span>03</span><strong>{labels.data}</strong></div>
+		<div class="node node-value"><span>04</span><strong>{labels.value}</strong></div>
+
+		<div class="core">
+			<span>{labels.context}</span>
+			<strong>AI</strong>
+			<small>{labels.systems}</small>
+		</div>
+	</div>
+
+	<div class="visual-footer" aria-hidden="true">
+		<span>{labels.secure}</span>
+		<span>{labels.measurable}</span>
+		<span>{labels.useful}</span>
+	</div>
+</div>
+
+<style>
+	.architecture {
+		position: relative;
+		min-width: 0;
+		border: 1px solid rgba(255, 255, 255, 18%);
+		border-radius: 0.75rem;
+		background: rgba(16, 34, 56, 72%);
+		box-shadow: 0 30px 90px rgba(0, 0, 0, 28%);
+		overflow: hidden;
+	}
+
+	.architecture::before {
+		position: absolute;
+		inset: 0;
+		background-image: linear-gradient(rgba(120, 236, 237, 5%) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 236, 237, 5%) 1px, transparent 1px);
+		background-size: 30px 30px;
+		content: "";
+		pointer-events: none;
+	}
+
+	.visual-header,
+	.visual-footer {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 1rem 1.2rem;
+		color: rgba(255, 255, 255, 60%);
+		font-family: var(--font-mono);
+		font-size: 0.63rem;
+		letter-spacing: 0.08em;
+	}
+
+	.visual-header {
+		border-bottom: 1px solid rgba(255, 255, 255, 12%);
+	}
+
+	.status {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		color: var(--lime);
+	}
+
+	.status i {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: currentColor;
+		box-shadow: 0 0 12px currentColor;
+	}
+
+	.diagram {
+		position: relative;
+		height: 410px;
+	}
+
+	svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+
+	path {
+		fill: none;
+		stroke: var(--cyan);
+		stroke-dasharray: 5 8;
+		stroke-width: 1.5;
+		animation: flow 12s linear infinite;
+	}
+
+	circle {
+		fill: var(--lime);
+	}
+
+	.node,
+	.core {
+		position: absolute;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+
+	.node {
+		width: 108px;
+		height: 74px;
+		padding: 0.8rem;
+		border: 1px solid rgba(255, 255, 255, 20%);
+		border-radius: 0.35rem;
+		background: var(--ink-soft);
+		color: #fff;
+		transition: border-color 180ms ease, transform 180ms ease;
+	}
+
+	.node:hover {
+		border-color: var(--cyan);
+		transform: translateY(-3px);
+	}
+
+	.node span,
+	.core span,
+	.core small {
+		color: var(--cyan);
+		font-family: var(--font-mono);
+		font-size: 0.6rem;
+		letter-spacing: 0.08em;
+	}
+
+	.node strong {
+		color: #fff;
+		font-size: 0.95rem;
+	}
+
+	.node-business { top: 55px; left: 6%; }
+	.node-cloud { top: 55px; right: 6%; }
+	.node-data { bottom: 16px; left: 6%; }
+	.node-value { right: 6%; bottom: 16px; }
+
+	.core {
+		top: 50%;
+		left: 50%;
+		align-items: center;
+		width: 154px;
+		height: 154px;
+		border: 1px solid var(--cyan);
+		border-radius: 50%;
+		background: var(--ink);
+		box-shadow: 0 0 0 14px rgba(120, 236, 237, 4%), 0 0 60px rgba(120, 236, 237, 12%);
+		transform: translate(-50%, -50%);
+		animation: breathe 5s ease-in-out infinite;
+	}
+
+	.core strong {
+		color: var(--lime);
+		font-size: 3.4rem;
+		line-height: 1;
+		letter-spacing: -0.08em;
+	}
+
+	.core small {
+		margin-top: 0.35rem;
+		color: #fff;
+	}
+
+	.visual-footer {
+		justify-content: flex-start;
+		gap: 1.2rem;
+		border-top: 1px solid rgba(255, 255, 255, 12%);
+	}
+
+	.visual-footer span::before {
+		margin-right: 0.45rem;
+		color: var(--lime);
+		content: "+";
+	}
+
+	@keyframes flow {
+		to { stroke-dashoffset: -130; }
+	}
+
+	@keyframes breathe {
+		50% { box-shadow: 0 0 0 20px rgba(120, 236, 237, 3%), 0 0 75px rgba(120, 236, 237, 20%); }
+	}
+
+	@media (max-width: 480px) {
+		.diagram { height: 340px; }
+		.node { width: 88px; height: 64px; padding: 0.55rem; }
+		.node-business, .node-cloud { top: 45px; }
+		.core { width: 126px; height: 126px; }
+		.core strong { font-size: 2.8rem; }
+		.visual-footer { gap: 0.7rem; font-size: 0.55rem; }
+	}
+</style>

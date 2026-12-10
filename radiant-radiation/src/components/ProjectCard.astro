@@ -1,0 +1,184 @@
+---
+import type { Project, SiteLanguage } from '../data/projects';
+
+interface Props {
+	project: Project;
+	lang: SiteLanguage;
+	compact?: boolean;
+}
+
+const { project, lang, compact = false } = Astro.props;
+const copy = project.copy[lang];
+---
+
+<article class:list={["project-card", `project-${project.visual}`, { compact }]}>
+	<div class="project-topline">
+		<span class="number">/{project.number}</span>
+		<span class="category">{copy.category}</span>
+	</div>
+
+	<div class="project-signal" aria-hidden="true">
+		<span>{project.signal}</span>
+		<div class="signal-lines"><i></i><i></i><i></i></div>
+	</div>
+
+	<div class="project-copy">
+		<h3>{copy.title}</h3>
+		<p class="summary">{copy.summary}</p>
+		{!compact && <p class="approach">{copy.approach}</p>}
+		<div class="tags">
+			{copy.tags.map((tag) => <span class="tag">{tag}</span>)}
+		</div>
+	</div>
+
+	<a class="project-link" href={project.repository} target="_blank" rel="noopener noreferrer" aria-label={`${lang === 'pt-BR' ? 'Ver' : 'View'} ${copy.title} ${lang === 'pt-BR' ? 'no' : 'on'} GitHub`}>
+		<span>{lang === 'pt-BR' ? 'Explorar repositório' : 'Explore repository'}</span>
+		<span aria-hidden="true">↗</span>
+	</a>
+</article>
+
+<style>
+	.project-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		padding: 1.4rem;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 0.65rem;
+		background: var(--surface);
+		overflow: hidden;
+		transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+	}
+
+	.project-card:hover {
+		border-color: var(--accent);
+		box-shadow: var(--box-shadow);
+		transform: translateY(-5px);
+	}
+
+	.project-topline {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1.25rem;
+	}
+
+	.number {
+		color: var(--accent);
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		font-weight: 700;
+	}
+
+	.category {
+		max-width: 65%;
+		color: rgb(var(--gray));
+		font-family: var(--font-mono);
+		font-size: 0.66rem;
+		letter-spacing: 0.05em;
+		line-height: 1.5;
+		text-align: right;
+		text-transform: uppercase;
+	}
+
+	.project-signal {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		height: 125px;
+		margin: 0 -1.4rem 1.5rem;
+		padding: 1.2rem 1.4rem;
+		background: var(--ink);
+		color: var(--lime);
+		overflow: hidden;
+	}
+
+	.project-signal > span {
+		font-family: var(--font-mono);
+		font-size: clamp(2.8rem, 6vw, 4.6rem);
+		font-weight: 700;
+		letter-spacing: -0.09em;
+		line-height: 0.9;
+	}
+
+	.project-agents .project-signal { color: var(--cyan); }
+	.project-benchmark .project-signal { color: var(--coral); }
+
+	.signal-lines {
+		display: flex;
+		align-items: flex-end;
+		gap: 5px;
+		height: 65px;
+	}
+
+	.signal-lines i {
+		display: block;
+		width: 5px;
+		background: currentColor;
+	}
+
+	.signal-lines i:nth-child(1) { height: 35%; }
+	.signal-lines i:nth-child(2) { height: 100%; }
+	.signal-lines i:nth-child(3) { height: 65%; }
+
+	.project-copy {
+		flex: 1;
+	}
+
+	h3 {
+		margin: 0 0 0.85rem;
+		font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+	}
+
+	.summary {
+		color: rgb(var(--gray-dark));
+		font-size: 0.98rem;
+		line-height: 1.65;
+	}
+
+	.approach {
+		color: rgb(var(--gray));
+		font-size: 0.9rem;
+		line-height: 1.65;
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 1.2rem 0 1.5rem;
+	}
+
+	.project-link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-top: 1rem;
+		border-top: 1px solid rgb(var(--gray-light));
+		color: rgb(var(--black));
+		font-size: 0.88rem;
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.project-link span:last-child {
+		color: var(--accent);
+		font-size: 1.35rem;
+		transition: transform 180ms ease;
+	}
+
+	.project-link:hover span:last-child {
+		transform: translate(3px, -3px);
+	}
+
+	.compact .project-signal {
+		height: 105px;
+	}
+
+	.compact .summary {
+		font-size: 0.9rem;
+	}
+</style>
