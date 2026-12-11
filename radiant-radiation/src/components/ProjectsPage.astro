@@ -15,7 +15,7 @@ const isPt = lang === 'pt-BR';
 const copy = {
 	en: {
 		title: 'Projects',
-		description: 'Public projects and technical experiments by Gilberto Santos across Azure AI, privacy, RAG, agents and vector search.',
+		description: 'Public projects and technical experiments by Gilberto Santos across Azure AI, privacy, RAG, agents, agent memory and vector search.',
 		eyebrow: 'Experiments / Code / Evidence',
 		headline: 'Built to explore. Shared to be useful.',
 		lead: 'Public repositories where architecture becomes something you can inspect, run and challenge.',
@@ -27,13 +27,13 @@ const copy = {
 		],
 		sectionKicker: 'Selected repositories',
 		sectionTitle: 'From idea to working artifact.',
-		sectionText: 'Three experiments connected by one theme: making applied AI more practical, measurable and responsible.',
+		sectionText: 'Four experiments connected by one theme: making applied AI more practical, measurable and responsible.',
 		githubTitle: 'The work continues on GitHub.',
 		githubText: 'Explore these repositories and other technical experiments, workshops and prototypes.',
 	},
 	'pt-BR': {
 		title: 'Projetos',
-		description: 'Projetos públicos e experimentos técnicos de Gilberto Santos em Azure AI, privacidade, RAG, agentes e busca vetorial.',
+		description: 'Projetos públicos e experimentos técnicos de Gilberto Santos em Azure AI, privacidade, RAG, agentes, memória de agentes e busca vetorial.',
 		eyebrow: 'Experimentos / Código / Evidência',
 		headline: 'Construídos para explorar. Compartilhados para serem úteis.',
 		lead: 'Repositórios públicos onde arquitetura vira algo que você pode inspecionar, executar e questionar.',
@@ -45,7 +45,7 @@ const copy = {
 		],
 		sectionKicker: 'Repositórios selecionados',
 		sectionTitle: 'Da ideia ao artefato funcional.',
-		sectionText: 'Três experimentos conectados por um tema: tornar a IA aplicada mais prática, mensurável e responsável.',
+		sectionText: 'Quatro experimentos conectados por um tema: tornar a IA aplicada mais prática, mensurável e responsável.',
 		githubTitle: 'O trabalho continua no GitHub.',
 		githubText: 'Explore estes repositórios e outros experimentos técnicos, workshops e protótipos.',
 	},
@@ -257,7 +257,7 @@ const copy = {
 
 	@media (max-width: 950px) {
 		.project-grid { grid-template-columns: 1fr 1fr; }
-		.project-grid :global(.project-card:last-child) { grid-column: 1 / -1; }
+		.project-grid :global(.project-card:last-child:nth-child(odd)) { grid-column: 1 / -1; }
 	}
 
 	@media (max-width: 720px) {

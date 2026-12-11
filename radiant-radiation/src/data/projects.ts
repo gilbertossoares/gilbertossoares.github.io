@@ -85,4 +85,27 @@ export const projects: Project[] = [
 			},
 		},
 	},
+	{
+		id: 'azure-agent-memory',
+		number: '04',
+		repository: 'https://github.com/gilbertossoares/azure-agent-memory',
+		signal: 'MEM',
+		visual: 'agents',
+		copy: {
+			en: {
+				title: 'Azure Agent Memory Lab',
+				category: 'Memory engineering',
+				summary: 'A Streamlit playground for comparing five agent memory strategies, from local history and FAISS to Microsoft Foundry and Azure Cosmos DB.',
+				approach: 'Reproducible demos expose what each strategy stores, retrieves and removes, with offline controls and optional live Azure integrations.',
+				tags: ['Foundry Memory', 'Cosmos DB', 'FAISS', 'Streamlit'],
+			},
+			'pt-BR': {
+				title: 'Azure Agent Memory Lab',
+				category: 'Engenharia de memória',
+				summary: 'Um playground em Streamlit para comparar cinco estratégias de memória de agentes, do histórico local e FAISS ao Microsoft Foundry e Azure Cosmos DB.',
+				approach: 'Demonstrações reproduzíveis mostram o que cada estratégia armazena, recupera e remove, com controles offline e integrações opcionais com o Azure.',
+				tags: ['Foundry Memory', 'Cosmos DB', 'FAISS', 'Streamlit'],
+			},
+		},
+	},
 ];

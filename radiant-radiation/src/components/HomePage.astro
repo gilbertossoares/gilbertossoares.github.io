@@ -478,7 +478,7 @@ const aboutRoot = isPt ? `${BASE}/about/pt/` : `${BASE}/about/`;
 		.specialty:nth-child(2) { border-right: 0; }
 		.specialty:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 255, 255, 12%); }
 		.project-grid, .post-grid { grid-template-columns: 1fr 1fr; }
-		.project-grid :global(.project-card:last-child), .post-card:last-child { grid-column: 1 / -1; }
+		.project-grid :global(.project-card:last-child:nth-child(odd)), .post-card:last-child { grid-column: 1 / -1; }
 	}
 
 	@media (max-width: 720px) {

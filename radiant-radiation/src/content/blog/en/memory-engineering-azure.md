@@ -1,9 +1,9 @@
 ---
 title: 'Memory Engineering for AI Agents: From Theory to Hyperpersonalization on Azure'
 description: 'How to design agents that remember, adapt, and forget using Context Engineering, Microsoft Foundry Memory, and Azure Cosmos DB Agent Memory Toolkit.'
-pubDate: 'Dec 10 2026'
+pubDate: '2026-12-10'
 heroImage: '../../../../public/images/memory-engineering/cover-memory.jpeg'
-lang: "en-US"
+lang: "en"
 translationKey: "daily-context-engineering"
 ---
 
