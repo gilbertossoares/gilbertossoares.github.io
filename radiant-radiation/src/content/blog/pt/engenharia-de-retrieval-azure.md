@@ -1,6 +1,6 @@
 ---
 title: 'Engenharia de Retrieval: além da busca vetorial — padrões e arquiteturas RAG no Azure'
-description: 'Como escolher mecanismos, representações e orquestração de retrieval para RAG no Azure, da busca híbrida ao GraphRAG, SQL e recuperação agêntica.
+description: 'Como escolher mecanismos, representações e orquestração de retrieval para RAG no Azure, da busca híbrida ao GraphRAG, SQL e recuperação agêntica.'
 pubDate: '2026-12-18'
 heroImage: '../../../../public/images/retrieval/cover-Retrieval.png'
 lang: "pt-BR"
